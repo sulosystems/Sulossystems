@@ -1,0 +1,67 @@
+# Sulo Systems
+
+> Sulo Systems is a Toronto company that designs and builds websites, custom software, SEO and AI solutions for small and medium businesses. It has offices in East York and Woodbridge, Ontario, and also works with businesses in Raleigh, North Carolina and Brooklyn, New York. Work is done in-house. Scope and price are agreed in writing before any project starts, and new projects start at $3,000 CAD. A focused first project typically takes 2 to 6 weeks, with two weeks of support after launch. Sulo Systems does not guarantee search rankings.
+
+## Contact
+
+- Phone: (647) 524-6974
+- Book a free 15-minute call: https://tempo.sulosystems.com/sulo-systems
+- East York office: 2 Grandstand Pl, East York, Toronto, ON M4H 1E2
+- Woodbridge office: 681 Chancellor Dr, Woodbridge, ON L4L 4A8
+- Website: https://sulosystems.com/
+
+## Services
+
+- [All services](https://sulosystems.com/services/): Overview of websites, software, SEO and AI services.
+- [AI consulting](https://sulosystems.com/ai-consulting-toronto/): A readiness assessment and 90-day roadmap that finds where AI and automation will pay off in a small business before anything is built.
+- [AI digital transformation for small business](https://sulosystems.com/ai-digital-transformation-small-business/): A practical approach to finding pain points, choosing what to automate and building in stages.
+- [Agentic AI](https://sulosystems.com/agentic-ai-toronto/): AI agents that take action across business tools, with approvals, limits and audit trails.
+- [Custom AI solutions](https://sulosystems.com/custom-ai-solutions-toronto/): AI built into a specific workflow, such as documents, drafting and search over a company's own data.
+- [AI receptionist](https://sulosystems.com/ai-receptionist-toronto/): Quinn AI answers enquiries and books appointments on chat and voice.
+- [Website design](https://sulosystems.com/web-design-toronto/): Fast, mobile-first websites for small businesses.
+- [Web development](https://sulosystems.com/web-development-toronto/): Custom-coded websites, web apps and e-commerce.
+- [Custom software](https://sulosystems.com/custom-software-toronto/): CRMs, client portals, inventory, dashboards and workflow automation.
+- [Booking and scheduling software](https://sulosystems.com/booking-scheduling-software-toronto/): Online booking, deposits, reminders and calendar sync.
+- [Clinic and practice software](https://sulosystems.com/clinic-software-ontario/): Scheduling, notes, billing and client portals for Ontario clinics, designed around PHIPA.
+- [Product and MVP development](https://sulosystems.com/mvp-product-development-toronto/): Turning an idea into a working product in stages.
+- [Dashboards and reporting](https://sulosystems.com/business-dashboards-reporting-toronto/): Leads, costs, bookings and revenue on one screen from live systems.
+- [SEO](https://sulosystems.com/seo-toronto/): Technical SEO, content and AI search visibility, measured by enquiries.
+- [Local SEO](https://sulosystems.com/local-seo-toronto/): Google Business Profile, local pages and reviews for businesses that serve a place.
+
+## Work and case studies
+
+- [Work](https://sulosystems.com/work/): Selected projects by industry and service.
+- [Ang Law PC](https://sulosystems.com/ang-law-pc-seo-case-study/): Local SEO and enquiry capture for a North York law firm.
+- [A1 Auto Detailing](https://sulosystems.com/a1-auto-detailing-website-seo-case-study/): Website and local SEO for a mobile detailing company in Raleigh, Durham and Cary.
+- [Teambuilding Adventure](https://sulosystems.com/teambuilding-adventure-website-seo-case-study/): Website and SEO for an outdoor team-building company on Toronto Island and in Algonquin Park.
+- [PureClean Carpet Care](https://sulosystems.com/pureclean-carpet-care-website-seo-case-study/): Website and local SEO for a North York carpet, rug and upholstery cleaning company.
+- [Quinn AI at Voyageur Quest](https://sulosystems.com/quinn-ai-voyageur-quest-case-study/): An AI agent that answers guest enquiries for an Algonquin Park outfitter.
+
+## Products Sulo Systems built and runs
+
+- [Platforms overview](https://sulosystems.com/platforms.html): The stories behind Willow, Tempo, Table Ready and Counter.
+- [Willow](https://willowtherapy.ca/): Practice management software for Ontario therapists, designed around PHIPA with client data hosted in Canada.
+- [Tempo](https://tempo.sulosystems.com/): Online booking software for salons, clinics, studios and mobile services.
+- [Table Ready](https://tableready.sulosystems.com/): Reservations and a waitlist for restaurants, with a free plan and a flat monthly Pro plan.
+- [Counter](https://counter.sulosystems.com/): Check-in and job tracking for walk-in shops.
+
+## Locations and service areas
+
+- [All locations](https://sulosystems.com/locations/): Offices and areas served.
+- [East York, Toronto](https://sulosystems.com/locations/east-york/)
+- [Woodbridge and Vaughan](https://sulosystems.com/locations/woodbridge/)
+- [York Region](https://sulosystems.com/web-design-seo-york-region/)
+- [Durham Region](https://sulosystems.com/web-design-seo-durham-region/)
+- [Scarborough](https://sulosystems.com/web-design-seo-scarborough/)
+- [Halton Region](https://sulosystems.com/web-design-seo-halton-region/)
+- [Hamilton](https://sulosystems.com/web-design-seo-hamilton/)
+- [Kingston](https://sulosystems.com/web-design-seo-kingston/)
+- [Mississauga (AI consulting)](https://sulosystems.com/ai-consulting-mississauga/)
+- [Raleigh, North Carolina](https://sulosystems.com/web-design-seo-raleigh-nc/)
+- [Brooklyn, New York](https://sulosystems.com/web-design-seo-brooklyn-ny/)
+
+## Guides
+
+- [Guides](https://sulosystems.com/guides/): Plain-language guides on AI and automation for small business.
+- [Where should a small business start with AI?](https://sulosystems.com/guides/where-should-a-small-business-start-with-ai/)
+- [AI agents vs chatbots for small business](https://sulosystems.com/guides/ai-agents-vs-chatbots-for-small-business/)
