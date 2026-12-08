@@ -38,18 +38,48 @@
       "url": "https://sulosystems.com/platforms.html",
       "name": "Platforms We've Built End to End",
       "description": "Four software platforms designed, built and run end to end by Sulo Systems in Toronto.",
-      "isPartOf": { "@id": "https://sulosystems.com/#website" },
-      "about": { "@id": "https://sulosystems.com/#organization" },
-      "mainEntity": { "@id": "https://sulosystems.com/platforms.html#list" }
+      "isPartOf": {
+        "@id": "https://sulosystems.com/#website"
+      },
+      "about": {
+        "@id": "https://sulosystems.com/#organization"
+      },
+      "mainEntity": {
+        "@id": "https://sulosystems.com/platforms.html#list"
+      }
     },
     {
       "@type": "ItemList",
       "@id": "https://sulosystems.com/platforms.html#list",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "item": { "@id": "https://sulosystems.com/platforms.html#willow" } },
-        { "@type": "ListItem", "position": 2, "item": { "@id": "https://sulosystems.com/platforms.html#tempo" } },
-        { "@type": "ListItem", "position": 3, "item": { "@id": "https://sulosystems.com/platforms.html#tableready" } },
-        { "@type": "ListItem", "position": 4, "item": { "@id": "https://sulosystems.com/platforms.html#counter" } }
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "item": {
+            "@id": "https://sulosystems.com/platforms.html#willow"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "item": {
+            "@id": "https://sulosystems.com/platforms.html#tempo"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "item": {
+            "@id": "https://sulosystems.com/platforms.html#tableready"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "item": {
+            "@id": "https://sulosystems.com/platforms.html#counter"
+          }
+        }
       ]
     },
     {
@@ -60,8 +90,15 @@
       "operatingSystem": "Web",
       "description": "Practice management software for Ontario therapists: scheduling, telehealth, session notes, billing and a client portal in one app, designed around PHIPA.",
       "url": "https://willowtherapy.ca/",
-      "author": { "@id": "https://sulosystems.com/#organization" },
-      "offers": { "@type": "Offer", "price": "15.90", "priceCurrency": "CAD", "description": "Solo plan, per month" }
+      "author": {
+        "@id": "https://sulosystems.com/#organization"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "15.90",
+        "priceCurrency": "CAD",
+        "description": "Solo plan, per month"
+      }
     },
     {
       "@type": "SoftwareApplication",
@@ -71,8 +108,15 @@
       "operatingSystem": "Web",
       "description": "Online booking software for salons, clinics, studios, classes and mobile services: appointments, classes with waitlists, deposits and reminders.",
       "url": "https://tempo.sulosystems.com/",
-      "author": { "@id": "https://sulosystems.com/#organization" },
-      "offers": { "@type": "Offer", "price": "15", "priceCurrency": "CAD", "description": "Base plan, per month, 14-day free trial" }
+      "author": {
+        "@id": "https://sulosystems.com/#organization"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "15",
+        "priceCurrency": "CAD",
+        "description": "Base plan, per month, 14-day free trial"
+      }
     },
     {
       "@type": "SoftwareApplication",
@@ -82,7 +126,9 @@
       "operatingSystem": "Web",
       "description": "Online reservations and a waitlist for restaurants.",
       "url": "https://tableready.sulosystems.com/",
-      "author": { "@id": "https://sulosystems.com/#organization" }
+      "author": {
+        "@id": "https://sulosystems.com/#organization"
+      }
     },
     {
       "@type": "SoftwareApplication",
@@ -92,7 +138,41 @@
       "operatingSystem": "Web",
       "description": "Check-in and job tracking for walk-in shops.",
       "url": "https://counter.sulosystems.com/",
-      "author": { "@id": "https://sulosystems.com/#organization" }
+      "author": {
+        "@id": "https://sulosystems.com/#organization"
+      }
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://sulosystems.com/platforms.html#video-tempo",
+      "name": "What is Tempo?",
+      "description": "A 76-second walkthrough of Tempo, Sulo Systems' online booking software for salons, clinics, studios and mobile services.",
+      "thumbnailUrl": [
+        "https://i.ytimg.com/vi/0Tv0MdWdJRw/maxresdefault.jpg"
+      ],
+      "uploadDate": "2026-12-03",
+      "duration": "PT1M16S",
+      "embedUrl": "https://www.youtube.com/embed/0Tv0MdWdJRw",
+      "publisher": {
+        "@id": "https://sulosystems.com/#organization"
+      },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://sulosystems.com/platforms.html#video-tableready",
+      "name": "What is Table Ready?",
+      "description": "A 69-second walkthrough of Table Ready, Sulo Systems' reservation and waitlist software for restaurants.",
+      "thumbnailUrl": [
+        "https://i.ytimg.com/vi/KJEX0dcbVbw/maxresdefault.jpg"
+      ],
+      "uploadDate": "2026-12-03",
+      "duration": "PT1M9S",
+      "embedUrl": "https://www.youtube.com/embed/KJEX0dcbVbw",
+      "publisher": {
+        "@id": "https://sulosystems.com/#organization"
+      },
+      "inLanguage": "en"
     }
   ]
 }
@@ -102,6 +182,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@100;200;400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/video.css">
 <style>
 /* Same page background as the homepage. */
 body{
@@ -324,6 +405,12 @@ body{
         </a>
       </div>
     </div>
+    <div class="pf__video">
+  <figure class="vid" data-yt="0Tv0MdWdJRw" data-title="What is Tempo?">
+    <div class="vid__frame"><a class="vid__play" href="https://www.youtube.com/watch?v=0Tv0MdWdJRw" target="_blank" rel="noopener" aria-label="Play video: What is Tempo?"><img class="vid__thumb" src="https://i.ytimg.com/vi/0Tv0MdWdJRw/maxresdefault.jpg" alt="Video thumbnail: What is Tempo?" width="1280" height="720" loading="lazy" decoding="async"><span class="vid__btn" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></a></div>
+    <figcaption>What is Tempo? (1:16) &middot; <a href="https://www.youtube.com/watch?v=0Tv0MdWdJRw" target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:3px">Watch on YouTube</a></figcaption>
+  </figure>
+    </div>
     <div class="pf__row">
       <div class="pf__parts">
       <div class="pf__part glass glass--sm">
@@ -387,6 +474,13 @@ body{
           <img src="media/portfolio/table-ready.jpg" alt="Table Ready restaurant reservations and waitlist website" width="1280" height="800" loading="lazy" decoding="async">
         </a>
       </div>
+    </div>
+    <div class="pf__video">
+  <figure class="vid" data-yt="KJEX0dcbVbw" data-title="What is Table Ready?">
+    <div class="vid__frame"><a class="vid__play" href="https://www.youtube.com/watch?v=KJEX0dcbVbw" target="_blank" rel="noopener" aria-label="Play video: What is Table Ready?"><img class="vid__thumb" src="https://i.ytimg.com/vi/KJEX0dcbVbw/maxresdefault.jpg" alt="Video thumbnail: What is Table Ready?" width="1280" height="720" loading="lazy" decoding="async"><span class="vid__btn" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></a></div>
+    <figcaption>What is Table Ready? (1:09) &middot; <a href="https://www.youtube.com/watch?v=KJEX0dcbVbw" target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:3px">Watch on YouTube</a></figcaption>
+    <p class="vid__note">In the video: a restaurant owner on a busy Friday night chooses which tables go online, guests book without a phone call, tonight&rsquo;s bookings sit on one screen, walk-ins join a QR line instead of a clipboard, and a waitlist fills cancelled tables.</p>
+  </figure>
     </div>
     <div class="pf__row">
       <div class="pf__parts">
@@ -521,5 +615,6 @@ body{
 
 <script type="module" src="js/sulo-analytics.js"></script>
 <script src="https://tempo.sulosystems.com/embed.js" data-slug="sulo-systems" async></script>
+<script src="js/video-embed.js" defer></script>
 </body>
 </html>
