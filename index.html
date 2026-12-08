@@ -482,7 +482,7 @@ body{
 
    Desktop: .rail__track is a tall spacer, .rail__stage pins under the
    nav, and .rail__row is translated sideways by JS in exact lockstep
-   with scroll (see the script block near </body>). Distance is
+   with scroll (see the script block near closing body). Distance is
    derived from the row's real scrollWidth, never hardcoded, so it
    stays correct at 7 cards or 70.
 
@@ -544,7 +544,7 @@ body{
       visitors never see "Apps"/"SEO"/"AI-agents" at all before moving
       on, which defeats the point of the headline. This version
       advances on a plain interval instead (see the script near
-      </body>), and pauses on hover/focus so a visitor reading one word
+      closing body), and pauses on hover/focus so a visitor reading one word
       isn't fighting a timer.
    2. REDUCED-MOTION SHOWS EVERYTHING, NOT THE LAST STEP. Every other
       pinned demo on this page (and in the sandbox) falls back to its
@@ -587,9 +587,9 @@ body{
   .hero__h1-lead, .hcube-wrap, .hero__h1-tail{ display:none; }
   .hero__h1-static{ display:inline; }
 }
-/* display:block is load-bearing, not tidiness. These are <span>s (an
-   <h1> only takes phrasing content, so the cube can't be built from
-   <div>s here the way the hero-options sandbox built it). A span
+/* display:block is load-bearing, not tidiness. These are spans (an
+   h1 only takes phrasing content, so the cube can't be built from
+   divs here the way the hero-options sandbox built it). A span
    defaults to display:inline, and width/height are ignored on inline
    boxes — so this collapsed to 0x0, which in turn made every
    absolutely-positioned .hcube__face 0x0 as well. Two visible bugs
@@ -618,7 +618,7 @@ body{
 /* Hero word hover-preview REMOVED (index41) — redundant. The hero art
    panel on the right already swaps to the matching screenshot and
    label every time the cube advances (see the HERO WORD-CYCLE script
-   near </body>), so a second preview popping out of the word itself
+   near closing body), so a second preview popping out of the word itself
    showed the same image twice for no reason. */
 
 /* ---------- 09a - WORK CARDS AS .cell (index43) ----------
@@ -707,7 +707,7 @@ body{
      its own compositing layer inside the very subtree being
      translated. At the time this was written the backdrop wasn't
      even static: a fixed DotField canvas animated continuously
-     behind <main> (removed since, in index49 — "remove the dots
+     behind main (removed since, in index49 — "remove the dots
      background completely"), and .work-bg still holds four images
      carrying their own filter, so the source pixels still change
      under a moving card even with the canvas gone.
@@ -779,8 +779,8 @@ body{
 
 /* "View more" - the .chip-btn from the screenshot's GET A QUOTE,
    same 7px/14px pill, same 10px/.1em uppercase, sitting in the same
-   .row inside the preview panel. A real <button> rather than the
-   <span> the static mock used, so it needs the font-family/border
+   .row inside the preview panel. A real button rather than the
+   span the static mock used, so it needs the font-family/border
    resets a span never did. */
 .wcard__more{
   display:inline-block; padding:7px 14px; border-radius:var(--r-pill);
@@ -803,7 +803,7 @@ body{
 
    Click-driven improves three things beyond the trigger itself:
 
-   1. It is a real <dialog> opened with showModal(), so Esc-to-close,
+   1. It is a real dialog opened with showModal(), so Esc-to-close,
       the focus trap, making the rest of the page inert, and returning
       focus to the button that opened it all come from the browser
       rather than from hand-written key handlers that usually get one
@@ -820,7 +820,7 @@ body{
       A button is a button at every width, so those two media queries
       are deleted rather than reinstated.
 
-   Note a modal <dialog> paints in the browser's TOP LAYER, which
+   Note a modal dialog paints in the browser's TOP LAYER, which
    ancestor transforms do not affect. The containing-block trap
    documented at length in index41 (.rail__row's will-change:transform
    capturing position:fixed descendants) simply does not apply to this
@@ -828,7 +828,7 @@ body{
    is no reason to go and re-test that.
 
    Body scroll is deliberately NOT locked. The standing rule here is
-   no overflow lock on html/body - overflow-x:clip on <body> becomes
+   no overflow lock on html/body - overflow-x:clip on body becomes
    overflow-y:auto and breaks the rail's position:sticky. The panel is
    in the top layer and stays put if the page moves behind it, so
    there is nothing to fix. */
@@ -863,7 +863,7 @@ body{
   position:absolute; inset:0; width:100%; height:100%;
   object-fit:cover; display:block;
 }
-/* The caption's <b> is the card's own <h3> verbatim, so it is set
+/* The caption's b is the card's own h3 verbatim, so it is set
    like a heading rather than like a tracked-out label - at 13px
    uppercase with .1em tracking, a title the length of "Home Services
    - Search & Conversion" read as a legal footer instead of the name
@@ -933,7 +933,7 @@ body{
    height as a completely blank void mid-page. overflow:clip clips the
    collage the same way WITHOUT creating a scroll container, so sticky
    survives. (Same trap the shared stylesheet already documents on
-   <body> for the same reason.) Verified by screenshot at +900px into
+   body for the same reason.) Verified by screenshot at +900px into
    the section: void before, cards pinned after. */
 .work--bg{ position:relative; overflow:clip; }
 .work-bg{ position:absolute; inset:0; z-index:0; }
@@ -963,7 +963,7 @@ body{
 /* Dot field background layer REMOVED (index49) — "remove the dots
    background completely. plain white background is fine." Deleted
    here: this CSS block, the #dotfield/#dotfield-canvas markup right
-   after <body>, and the vanilla-port JS driver near the end of the
+   after body, and the vanilla-port JS driver near the end of the
    file (search index48.html for "DOT FIELD" if any of it is ever
    wanted back).
 
@@ -1580,10 +1580,10 @@ textarea.input-opt{ min-height:112px; }
                    above the fold, and swapping a single src mid-cycle showed an empty
                    panel on the first pass through each word on a cold cache). Only the
                    opacity changes per step, so nothing fetches mid-animation. -->
-              <img class="hero-shot__img is-on" data-i="0" src="websites.hover.webp" alt="" aria-hidden="true" decoding="async">
-              <img class="hero-shot__img" data-i="1" src="apps.hover.webp" alt="" aria-hidden="true" decoding="async">
-              <img class="hero-shot__img" data-i="2" src="SEO.hover.webp" alt="" aria-hidden="true" decoding="async">
-              <img class="hero-shot__img" data-i="3" src="AI-agents.hover.webp" alt="" aria-hidden="true" decoding="async">
+              <img class="hero-shot__img is-on" data-i="0" src="websites.hover.webp" alt="Xpert Appliances website, a premium kitchen appliance showroom site built by Sulo Systems" aria-hidden="true" decoding="async">
+              <img class="hero-shot__img" data-i="1" src="apps.hover.webp" alt="Willow practice management app dashboard with schedule, clients, session notes and billing" aria-hidden="true" decoding="async">
+              <img class="hero-shot__img" data-i="2" src="SEO.hover.webp" alt="Example search performance report showing organic traffic and keyword rankings before and after SEO" aria-hidden="true" decoding="async">
+              <img class="hero-shot__img" data-i="3" src="AI-agents.hover.webp" alt="Example AI agent: a customer chat booking a consultation beside an incoming call with a live transcript" aria-hidden="true" decoding="async">
             </div>
           </div>
 
@@ -2444,7 +2444,7 @@ textarea.input-opt{ min-height:112px; }
    one 404s).
 
    This build's forms have a validation/success UX worth keeping,
-   so rather than reverting to a bare native <form> post (which
+   so rather than reverting to a bare native form post (which
    would also mean a full navigation away to Formspree's own thank-
    you page, losing the on-page success state), this fires the
    exact same POST via fetch at the moment main.js already decides
