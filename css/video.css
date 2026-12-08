@@ -1,0 +1,21 @@
+/* Click-to-load video. The thumbnail is a plain link until JS swaps in the YouTube
+   iframe, so nothing from YouTube loads (and nothing slows the page) until a visitor
+   presses play. */
+.pf__video, .vid-section{ margin-top:var(--s-4); }
+.vid-grid{ display:grid; gap:var(--s-3); margin-top:var(--s-4); }
+@media(min-width:900px){ .vid-grid{ grid-template-columns:1fr 1fr; } }
+.vid{ margin:0; max-width:880px; }
+.vid-grid .vid{ max-width:none; }
+.vid__frame{ position:relative; aspect-ratio:16/9; border-radius:var(--r-sm); overflow:hidden; background:#1b1613; border:1px solid var(--glass-rim); box-shadow:var(--glass-shadow); }
+.vid__play{ display:block; position:absolute; inset:0; }
+.vid__thumb{ display:block; width:100%; height:100%; object-fit:cover; }
+.vid__btn{ position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:76px; height:76px; border-radius:50%;
+  display:grid; place-items:center; color:#fff; background:rgba(32,30,29,.78); border:1px solid rgba(255,255,255,.35);
+  backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); transition:transform .2s var(--e-hover), background .2s var(--e-hover); }
+.vid__btn svg{ margin-left:4px; }
+.vid__play:hover .vid__btn, .vid__play:focus-visible .vid__btn{ transform:translate(-50%,-50%) scale(1.08); background:rgba(32,30,29,.92); }
+.vid__play:focus-visible{ outline:3px solid var(--ink); outline-offset:-3px; }
+.vid__frame iframe{ position:absolute; inset:0; width:100%; height:100%; border:0; }
+.vid figcaption{ margin-top:var(--s-2); font-size:var(--t-meta); color:var(--ink-muted); }
+.vid__note{ margin-top:var(--s-2); color:var(--ink-70); font-size:.9375rem; max-width:70ch; }
+@media(prefers-reduced-motion:reduce){ .vid__btn{ transition:none; } }
