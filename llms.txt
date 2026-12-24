@@ -14,6 +14,7 @@
 
 - [All services](https://sulosystems.com/services/): Overview of websites, software, SEO and AI services.
 - [AI consulting](https://sulosystems.com/ai-consulting-toronto/): A readiness assessment and 90-day roadmap that finds where AI and automation will pay off in a small business before anything is built.
+- [Process mining](https://sulosystems.com/process-mining-toronto/): Reconstructs how a business process actually runs from software records, finds bottlenecks, decides where AI is worth adding and implements it.
 - [AI digital transformation for small business](https://sulosystems.com/ai-digital-transformation-small-business/): A practical approach to finding pain points, choosing what to automate and building in stages.
 - [Agentic AI](https://sulosystems.com/agentic-ai-toronto/): AI agents that take action across business tools, with approvals, limits and audit trails.
 - [Custom AI solutions](https://sulosystems.com/custom-ai-solutions-toronto/): AI built into a specific workflow, such as documents, drafting and search over a company's own data.
