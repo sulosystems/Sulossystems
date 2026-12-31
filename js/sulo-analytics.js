@@ -29,6 +29,8 @@
    on the dashboard depends on reading them.
 
    WHAT IS NOT COLLECTED
+   Without "Accept all" only the day's view, page and referrer
+   totals are counted: nothing saved for analytics, no location.
    No IP address is stored. No cookies are set — the visitor id
    lives in localStorage, is a random string with nothing derived
    from the device, and is used only to tell a returning visitor
@@ -36,6 +38,69 @@
    ============================================================ */
 
 import { firebaseConfig, ANALYTICS } from "./firebase-config.js";
+
+/* ---------- consent banner ---------- */
+
+var chosen = null;
+function choice() {
+  if (chosen) return chosen;
+  try { return localStorage.getItem("sulo_consent"); } catch (e) { return null; }
+}
+
+function setChoice(value) {
+  chosen = value;
+  try {
+    localStorage.setItem("sulo_consent", value);
+    if (value !== "all") {
+      ["sulo_vid", "sulo_seen", "sulo_day"].forEach(function (k) { localStorage.removeItem(k); });
+      ["sulo_sid", "sulo_geo"].forEach(function (k) { sessionStorage.removeItem(k); });
+    }
+  } catch (e) { /* storage blocked: the choice lasts for this page */ }
+  window.dispatchEvent(new CustomEvent("sulo:consent", { detail: value }));
+}
+
+function showBanner() {
+  if (document.getElementById("ck")) return;
+  var bar = document.createElement("div");
+  bar.id = "ck";
+  bar.setAttribute("role", "region");
+  bar.setAttribute("aria-label", "Analytics consent");
+  bar.innerHTML =
+    '<div class="ck__in"><p>Allow analytics on your visits and approximate location?</p>' +
+    '<button type="button" data-c="all">Accept all</button>' +
+    '<button type="button" data-c="nec">Necessary only</button></div>';
+  bar.querySelectorAll("[data-c]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      setChoice(b.getAttribute("data-c"));
+      bar.remove();
+      document.body.style.paddingBottom = "";
+    });
+  });
+  document.body.appendChild(bar);
+  document.body.style.paddingBottom = bar.offsetHeight + "px";
+}
+
+(function () {
+  var css = document.createElement("style");
+  css.textContent =
+    "#ck{position:fixed;left:0;right:0;bottom:0;z-index:9999;background:#171615;color:#f3f2f2;padding:14px 20px calc(14px + env(safe-area-inset-bottom));font-family:Archivo,-apple-system,sans-serif}" +
+    "#ck .ck__in{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 14px;max-width:1180px;margin:0 auto}" +
+    "#ck p{margin:0;font-size:14px;line-height:1.4;color:#f3f2f2}" +
+    "#ck button{font:600 14px Archivo,-apple-system,sans-serif;border-radius:999px;border:1px solid #f3f2f2;background:#f3f2f2;color:#171615;padding:9px 18px;cursor:pointer}";
+  document.head.appendChild(css);
+
+  if (!choice()) showBanner();
+
+  var links = document.querySelector("footer .foot__links") || document.querySelector("footer p") || document.querySelector("footer");
+  if (links) {
+    var a = document.createElement("a");
+    a.href = "#";
+    a.textContent = "Privacy settings";
+    a.style.marginLeft = "12px";
+    a.addEventListener("click", function (ev) { ev.preventDefault(); showBanner(); });
+    links.appendChild(a);
+  }
+})();
 
 (async function () {
   "use strict";
@@ -89,26 +154,11 @@ import { firebaseConfig, ANALYTICS } from "./firebase-config.js";
       } catch (e) { return rid(); }   /* private mode: ephemeral id */
     }
 
-    var visitorId = stored(localStorage, "sulo_vid");
-    var sessionId = stored(sessionStorage, "sulo_sid");
-
     /* UTC day, so the rollup key does not shift with the viewer's
        timezone and a day's total cannot be split across two docs. */
     var now = new Date();
     var dayKey = now.toISOString().slice(0, 10);
 
-    var isNewVisitor = false, isNewVisitorToday = false;
-    try {
-      isNewVisitor = !localStorage.getItem("sulo_seen");
-      if (isNewVisitor) localStorage.setItem("sulo_seen", dayKey);
-      isNewVisitorToday = localStorage.getItem("sulo_day") !== dayKey;
-      if (isNewVisitorToday) localStorage.setItem("sulo_day", dayKey);
-    } catch (e) { /* treat as returning rather than inflating uniques */ }
-
-    /* --- where from --------------------------------------------- */
-
-    var tz = "";
-    try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
 
     /* One geo lookup per session, cached, so a visitor reading five
        pages costs one request rather than five. */
@@ -197,58 +247,84 @@ import { firebaseConfig, ANALYTICS } from "./firebase-config.js";
       : appMod.initializeApp(firebaseConfig);
     var db = fsMod.getFirestore(app);
 
-    var g = await geo();
+    var inc = fsMod.increment;
+    var refKey_ = refKey;
 
-    var view = {
-      ts:          fsMod.serverTimestamp(),   /* server clock, never the device's */
-      day:         dayKey,
-      path:        String(path).slice(0, 300),
-      title:       String(document.title || "").slice(0, 200),
-      referrer:    String(refHost).slice(0, 120),
-      utmSource:   qsrc,
-      country:     g ? g.country : "",
-      countryCode: g ? g.countryCode : "",
-      region:      g ? g.region : "",
-      city:        g ? g.city : "",
-      tz:          String(tz).slice(0, 60),
-      lang:        String(navigator.language || "").slice(0, 20),
-      screen:      (screen.width || 0) + "x" + (screen.height || 0),
-      viewport:    (window.innerWidth || 0) + "x" + (window.innerHeight || 0),
-      visitorId:   visitorId,
-      sessionId:   sessionId,
-      newVisitor:  !!isNewVisitor
-    };
+    /* withView: count the page itself. withDetail: add what needs
+       consent. A visitor who accepts after the page was already
+       counted gets the detail alone, so the view is not counted twice. */
+    async function send(withView, withDetail) {
+      var roll = { day: dayKey, updated: fsMod.serverTimestamp() };
+      var jobs = [];
+      var countryKey = "unknown", tzKey = "unknown";
 
-    var countryKey = safeKey(g && g.countryCode ? g.countryCode : "unknown", "unknown");
-    var tzKey      = safeKey(tz || "unknown", "unknown");
+      if (withView) {
+        roll.views     = inc(1);
+        roll.pages     = {}; roll.pages[pathKey]     = inc(1);
+        roll.referrers = {}; roll.referrers[refKey_] = inc(1);
+      }
 
-    var jobs = [];
+      if (withDetail) {
+        var visitorId = stored(localStorage, "sulo_vid");
+        var sessionId = stored(sessionStorage, "sulo_sid");
+        var isNewVisitor = false, isNewVisitorToday = false;
+        try {
+          isNewVisitor = !localStorage.getItem("sulo_seen");
+          if (isNewVisitor) localStorage.setItem("sulo_seen", dayKey);
+          isNewVisitorToday = localStorage.getItem("sulo_day") !== dayKey;
+          if (isNewVisitorToday) localStorage.setItem("sulo_day", dayKey);
+        } catch (e) { /* treat as returning rather than inflating uniques */ }
 
-    if (ANALYTICS.writeRawPageviews !== false) {
-      jobs.push(fsMod.addDoc(fsMod.collection(db, "pageviews"), view));
+        var tz = "";
+        try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
+        var g = await geo();
+        countryKey = safeKey(g && g.countryCode ? g.countryCode : "unknown", "unknown");
+        tzKey      = safeKey(tz || "unknown", "unknown");
+        if (isNewVisitorToday) roll.uniques = inc(1);
+        if (isNewVisitor)      roll.firstTimers = inc(1);
+
+        if (ANALYTICS.writeRawPageviews !== false) {
+          jobs.push(fsMod.addDoc(fsMod.collection(db, "pageviews"), {
+            ts:          fsMod.serverTimestamp(),
+            day:         dayKey,
+            path:        String(path).slice(0, 300),
+            title:       String(document.title || "").slice(0, 200),
+            referrer:    String(refHost).slice(0, 120),
+            utmSource:   qsrc,
+            country:     g ? g.country : "",
+            countryCode: g ? g.countryCode : "",
+            region:      g ? g.region : "",
+            city:        g ? g.city : "",
+            tz:          String(tz).slice(0, 60),
+            lang:        String(navigator.language || "").slice(0, 20),
+            screen:      (screen.width || 0) + "x" + (screen.height || 0),
+            viewport:    (window.innerWidth || 0) + "x" + (window.innerHeight || 0),
+            visitorId:   visitorId,
+            sessionId:   sessionId,
+            newVisitor:  !!isNewVisitor
+          }));
+        }
+      }
+
+      /* The security rules need all four maps on the day's document.
+         increment(0) creates a map without counting anything. */
+      roll.countries = {}; roll.countries[countryKey] = inc(withDetail ? 1 : 0);
+      roll.zones     = {}; roll.zones[tzKey]          = inc(withDetail ? 1 : 0);
+
+      if (ANALYTICS.writeDailyRollups !== false) {
+        jobs.push(fsMod.setDoc(fsMod.doc(db, "daily", dayKey), roll, { merge: true }));
+      }
+      await Promise.allSettled(jobs);
     }
 
-    if (ANALYTICS.writeDailyRollups !== false) {
-      var inc = fsMod.increment;
-      var roll = {
-        day:     dayKey,
-        views:   inc(1),
-        updated: fsMod.serverTimestamp()
-      };
-      /* merge:true creates the day's document on its first view and
-         adds to it on every one after, so there is no "does today
-         exist yet" round trip. */
-      roll.countries = {}; roll.countries[countryKey] = inc(1);
-      roll.pages     = {}; roll.pages[pathKey]        = inc(1);
-      roll.referrers = {}; roll.referrers[refKey]     = inc(1);
-      roll.zones     = {}; roll.zones[tzKey]          = inc(1);
-      if (isNewVisitorToday) roll.uniques = inc(1);
-      if (isNewVisitor)      roll.firstTimers = inc(1);
-
-      jobs.push(fsMod.setDoc(fsMod.doc(db, "daily", dayKey), roll, { merge: true }));
-    }
-
-    await Promise.allSettled(jobs);
+    var accepted = choice() === "all";
+    var counted = send(true, accepted);
+    window.addEventListener("sulo:consent", function (ev) {
+      if (ev.detail !== "all" || accepted) return;
+      accepted = true;
+      counted.then(function () { return send(false, true); }).catch(function () {});
+    });
+    await counted;
   } catch (e) {
     /* Analytics must never be the reason a page misbehaves. */
     if (window.console && console.debug) console.debug("[sulo-analytics]", e);
