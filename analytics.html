@@ -17,14 +17,10 @@
      js/sulo-analytics.js and shows viewers and where they came
      from.
 
-     ON THE SIGN-IN SCREEN BELOW: it is a convenience, not a lock.
-     This is a static file on GitHub Pages, so the URL is public
-     whatever it is named, and the Firebase apiKey it ships with is
-     public by design. The thing that actually stops a stranger
-     reading these numbers is the isAdmin() check in
-     firebase/firestore.rules, enforced on Google's servers. If you
-     ever want to know whether analytics is secure, read the rules
-     file, not this one.
+     ON THE EMAIL SCREEN BELOW: it is a convenience, not a lock.
+     The check runs in the browser and the daily totals are publicly
+     readable (firebase/firestore.rules). Raw pageview records are
+     not public.
 
      WHY IT READS ROLLUPS, NOT RAW VIEWS: Firestore bills one read
      per document. A 90-day window over a site doing 500 views/day
@@ -204,23 +200,15 @@
   <!-- ---------- not signed in ---------- -->
   <section class="pane gate-c" id="gate">
     <h1>Admin sign-in</h1>
-    <p>These numbers are readable only by an approved account. Access is enforced server-side, not by this screen.</p>
+    <p>Enter your email to view the dashboard.</p>
 
     <form class="stack" id="pwform">
       <input type="email" id="email" placeholder="Email" autocomplete="username" required>
-      <input type="password" id="pw" placeholder="Password" autocomplete="current-password" required>
-      <button class="btn-k" type="submit" style="width:100%">Sign in</button>
+      <button class="btn-k" type="submit" style="width:100%">View analytics</button>
     </form>
 
     <div class="err" id="gate-err" hidden></div>
     <div class="note" id="gate-setup" hidden></div>
-  </section>
-
-  <!-- ---------- signed in, wrong account ---------- -->
-  <section class="pane gate-c" id="denied" hidden>
-    <h1>Not an analytics account</h1>
-    <p id="denied-msg"></p>
-    <button class="btn-k" id="signout2" type="button">Sign out</button>
   </section>
 
   <!-- ---------- dashboard ---------- -->
@@ -270,7 +258,7 @@
     <div class="err" id="dash-err" hidden></div>
 
     <div class="note">
-      <b>How to read this.</b> A &ldquo;view&rdquo; is one page load, counted server-side with
+      <b>How to read this.</b> Views, pages and referrers count every visit. Visitors, countries and time zones count only people who chose &ldquo;Accept all&rdquo;.<br><br> A &ldquo;view&rdquo; is one page load, counted server-side with
       Google&rsquo;s clock, bucketed by UTC day. &ldquo;Unique visitors&rdquo; counts a browser once per
       day using a random id in its own localStorage &mdash; clearing site data, a different browser or a
       private window all read as someone new, so treat it as a floor rather than a headcount.
@@ -320,51 +308,34 @@ function fail(el, e) {
 
 async function boot() {
   const appMod  = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-app.js`);
-  const authMod = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-auth.js`);
   const fsMod   = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-firestore.js`);
 
   const app  = appMod.initializeApp(firebaseConfig);
-  const auth = authMod.getAuth(app);
   const db   = fsMod.getFirestore(app);
 
-  $("pwform").addEventListener("submit", async (ev) => {
+  const open = (email) => {
+    $("who").textContent = email;
+    show($("gate"), !email); show($("dash"), !!email); show($("signout"), !!email);
+    if (email) load(fsMod, db, days);
+  };
+  const allowed = (email) => ADMIN_EMAILS.includes(email);
+
+  $("pwform").addEventListener("submit", (ev) => {
     ev.preventDefault();
     show($("gate-err"), false);
-    try {
-      await authMod.signInWithEmailAndPassword(auth, $("email").value.trim(), $("pw").value);
-    } catch (e) { fail($("gate-err"), e); }
+    const email = $("email").value.trim().toLowerCase();
+    if (!allowed(email)) return fail($("gate-err"), "That email does not have access.");
+    try { localStorage.setItem("sulo_admin", email); } catch (e) {}
+    open(email);
+  });
+  $("signout").addEventListener("click", () => {
+    try { localStorage.removeItem("sulo_admin"); } catch (e) {}
+    open("");
   });
 
-  const out = async () => { await authMod.signOut(auth); };
-  $("signout").addEventListener("click", out);
-  $("signout2").addEventListener("click", out);
-
-  authMod.onAuthStateChanged(auth, (user) => {
-    if (!user) {
-      show($("gate"), true); show($("denied"), false); show($("dash"), false);
-      show($("signout"), false); $("who").textContent = "";
-      return;
-    }
-    const email = (user.email || "").toLowerCase();
-    const allowed = ADMIN_EMAILS.map((e) => e.toLowerCase()).includes(email);
-
-    $("who").textContent = user.email || "";
-    show($("signout"), true);
-    show($("gate"), false);
-
-    if (!allowed) {
-      /* The rules would refuse the read anyway; saying so here just
-         saves a confusing permission-denied. */
-      $("denied-msg").textContent =
-        `${user.email} is signed in, but it is not on the analytics list. ` +
-        `Add it to ADMIN_EMAILS in js/firebase-config.js and to isAdmin() in ` +
-        `firebase/firestore.rules — the rules file is the one that grants access.`;
-      show($("denied"), true); show($("dash"), false);
-      return;
-    }
-    show($("denied"), false); show($("dash"), true);
-    load(fsMod, db, days);
-  });
+  let saved = "";
+  try { saved = localStorage.getItem("sulo_admin") || ""; } catch (e) {}
+  if (allowed(saved)) open(saved);
 
   /* ---------- range buttons ---------- */
   document.querySelectorAll("[data-days]").forEach((b) => {
@@ -413,7 +384,7 @@ async function load(fsMod, db, n) {
     fail(err, e);
     if (String(e.code || "").includes("permission-denied")) {
       err.textContent += "  —  the rules in firebase/firestore.rules are probably not published yet, " +
-                         "or this email is missing from isAdmin() there.";
+                         "or daily totals are not publicly readable there.";
     }
     return;
   }
@@ -453,6 +424,7 @@ function merge(docs, field) {
     const m = d[field] || {};
     for (const k of Object.keys(m)) {
       const v = Number(m[k]) || 0;
+      if (!v) continue;
       acc.set(k, (acc.get(k) || 0) + v);
     }
   }
