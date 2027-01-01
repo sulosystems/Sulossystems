@@ -14,7 +14,7 @@
      BEHIND it, so a perfectly flat ground gives backdrop-filter nothing to
      work with and every panel collapses into a grey rectangle. The radial
      washes below are what make the glass legible as glass. */
-  --ground:    #eeecea;
+  --ground:    #f5f0e8;
   --ground-hi: #fbfaf9;
   --ink:       #201e1d;
   --accent:    #201e1d;            /* no chroma — accent IS ink */
@@ -79,14 +79,8 @@ body {
   font-size:var(--t-body);
   line-height:1.55;
   -webkit-font-smoothing:antialiased;
-  /* The luminance field. Fixed so panels reveal different tones as you scroll. */
+  /* Warm paper: one plain ground on every page. */
   background-color:var(--ground);
-  background-image:
-    radial-gradient(78% 52% at 8% -6%,  rgba(255,255,255,.95), transparent 62%),
-    radial-gradient(62% 46% at 98% 4%,  rgba(255,255,255,.80), transparent 58%),
-    radial-gradient(70% 55% at 88% 62%, rgba(32,30,29,.055),   transparent 60%),
-    radial-gradient(58% 44% at 4% 88%,  rgba(32,30,29,.05),    transparent 58%);
-  background-attachment:fixed;
   /* clip, not hidden: hidden forces overflow-y:auto and turns <body> into a
      scroll container, which breaks position:sticky in WebKit. */
   overflow-x:hidden;

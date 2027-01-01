@@ -182,15 +182,7 @@
    the content. */
 body{
   background-color:var(--ground);
-  background-image:
-    radial-gradient(78% 52% at 8% -6%,  rgba(255,255,255,.95), transparent 62%),
-    radial-gradient(62% 46% at 98% 4%,  rgba(255,255,255,.80), transparent 58%),
-    linear-gradient(rgba(238,236,234,.36), rgba(238,236,234,.36)),
-    url('background.webp');
-  background-size:auto, auto, cover, cover;
-  background-position:top left, top right, center, center;
-  background-repeat:no-repeat, no-repeat, no-repeat, no-repeat;
-  background-attachment:fixed, fixed, fixed, fixed;
+  background-image:none;
 }
 </style>
 
@@ -729,7 +721,7 @@ body{
    What is lost visually: very little, and that is the point. Glass
    only reads as glass when there is tonal variation behind it to
    refract. Behind these cards sits .work-bg::after, a
-   rgba(238,236,234,.80-.92) scrim over already-blurred images — a
+   rgba(245,240,232,.80-.92) scrim over already-blurred images — a
    near-flat, near-opaque light field. A 24px blur of a surface that
    is already smooth returns almost the same surface, and blurring
    never changes mean brightness, only detail. So the cards keep the
@@ -960,7 +952,7 @@ body{
 .work-bg img:nth-child(4){ top:79%; right:-6%; transform:rotate(-3deg); }
 .work-bg::after{
   content:''; position:absolute; inset:0;
-  background:linear-gradient(180deg, rgba(238,236,234,.90) 0%, rgba(238,236,234,.80) 45%, rgba(238,236,234,.92) 100%);
+  background:linear-gradient(180deg, rgba(245,240,232,.90) 0%, rgba(245,240,232,.80) 45%, rgba(245,240,232,.92) 100%);
 }
 .work--bg .wrap{ position:relative; z-index:1; }
 @media (max-width:700px){
@@ -1348,6 +1340,33 @@ textarea.input-opt{ min-height:112px; }
 .wmodal__visit:hover{ opacity:.8; }
 .wmodal__visit:focus-visible{ outline:2px solid var(--on-dark); outline-offset:3px; }
 </style>
+<style>
+/* ---- hero: big statement + moving wall of work ---- */
+.hero{position:relative;isolation:isolate}
+.hero .hero__grid{grid-template-columns:1fr}
+.hero .kicker{margin-bottom:22px}
+.hero .hero__h1{margin:0;font-size:clamp(3.2rem,min(7.6vw,12.2vh),8.6rem);max-width:9.6ch;letter-spacing:-.045em;line-height:.94}
+.hero .hero__wedge{margin-top:28px;font-size:clamp(1.1rem,1.45vw,1.4rem);line-height:1.4;max-width:34ch}
+.hero .hero__actions{margin-top:36px;gap:26px}
+.hero .hero__book{font-size:1.125rem;padding:20px 34px}
+.hero__brief{font-weight:600;color:var(--ink);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px;padding:10px 0}
+.hero .stats{margin-top:72px}
+.wall{position:absolute;z-index:-1;left:50%;width:100vw;margin-left:-50vw;top:-120px;bottom:0;overflow:hidden;pointer-events:none;background:#f5f0e8;
+  -webkit-mask:linear-gradient(#000 80%,transparent);mask:linear-gradient(#000 80%,transparent)}
+.wall__tilt{position:absolute;left:44vw;top:-34vw;display:flex;gap:1.8vw;transform:perspective(130vw) rotateX(34deg) rotateY(-10deg) rotateZ(20deg)}
+.wall__lane{width:22vw;flex:none;will-change:transform;animation:lane 56s linear infinite}
+.wall__lane:nth-child(even){animation-direction:reverse;animation-duration:68s}
+.wall__lane img{display:block;width:100%;max-width:none;aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:.7vw;margin-bottom:1.8vw;box-shadow:0 1.2vw 2.4vw rgba(32,30,29,.2)}
+@keyframes lane{to{transform:translate3d(0,-25%,0)}}
+.wall::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#f5f0e8 34%,rgba(245,240,232,.9) 48%,rgba(245,240,232,.12) 70%,rgba(245,240,232,.05))}
+.wall.is-off .wall__lane{animation-play-state:paused}
+@media(max-width:900px){
+  .wall__tilt{left:-20vw;top:auto;bottom:-60vw;gap:3vw}.wall__lane{width:46vw}.wall__lane img{border-radius:2vw;margin-bottom:3vw}
+  .wall::after{background:linear-gradient(#f5f0e8 60%,rgba(245,240,232,.35) 78%)}}
+@media(prefers-reduced-motion:reduce){.wall__lane{animation:none}}
+/* closed phone menu no longer reserves space above the headline */
+.nav__drawer{position:absolute;left:0;right:0;top:100%;margin:10px auto 0;background:rgba(255,255,255,.96)}
+</style>
 </head>
 <body>
 
@@ -1457,6 +1476,12 @@ textarea.input-opt{ min-height:112px; }
 
 <!-- ============ 02 · HERO ============ -->
 <section class="hero" id="top">
+  <div class="wall" aria-hidden="true"><div class="wall__tilt">
+    <div class="wall__lane"><img src="wall/willow.webp" alt="" decoding="async"><img src="wall/ang-law.webp" alt="" decoding="async"><img src="wall/gems-by-abi.webp" alt="" decoding="async"><img src="wall/willow.webp" alt="" decoding="async"><img src="wall/ang-law.webp" alt="" decoding="async"><img src="wall/gems-by-abi.webp" alt="" decoding="async"><img src="wall/willow.webp" alt="" decoding="async"><img src="wall/ang-law.webp" alt="" decoding="async"><img src="wall/gems-by-abi.webp" alt="" decoding="async"><img src="wall/willow.webp" alt="" decoding="async"><img src="wall/ang-law.webp" alt="" decoding="async"><img src="wall/gems-by-abi.webp" alt="" decoding="async"></div>
+    <div class="wall__lane"><img src="wall/tempo.webp" alt="" decoding="async"><img src="wall/teambuilding-adventure.webp" alt="" decoding="async"><img src="wall/outnod.webp" alt="" decoding="async"><img src="wall/tempo.webp" alt="" decoding="async"><img src="wall/teambuilding-adventure.webp" alt="" decoding="async"><img src="wall/outnod.webp" alt="" decoding="async"><img src="wall/tempo.webp" alt="" decoding="async"><img src="wall/teambuilding-adventure.webp" alt="" decoding="async"><img src="wall/outnod.webp" alt="" decoding="async"><img src="wall/tempo.webp" alt="" decoding="async"><img src="wall/teambuilding-adventure.webp" alt="" decoding="async"><img src="wall/outnod.webp" alt="" decoding="async"></div>
+    <div class="wall__lane"><img src="wall/linenbnb.webp" alt="" decoding="async"><img src="wall/table-ready.webp" alt="" decoding="async"><img src="wall/a1-detailing.webp" alt="" decoding="async"><img src="wall/linenbnb.webp" alt="" decoding="async"><img src="wall/table-ready.webp" alt="" decoding="async"><img src="wall/a1-detailing.webp" alt="" decoding="async"><img src="wall/linenbnb.webp" alt="" decoding="async"><img src="wall/table-ready.webp" alt="" decoding="async"><img src="wall/a1-detailing.webp" alt="" decoding="async"><img src="wall/linenbnb.webp" alt="" decoding="async"><img src="wall/table-ready.webp" alt="" decoding="async"><img src="wall/a1-detailing.webp" alt="" decoding="async"></div>
+    <div class="wall__lane"><img src="wall/counter.webp" alt="" decoding="async"><img src="wall/ip-silver-house.webp" alt="" decoding="async"><img src="wall/pureclean-carpet.webp" alt="" decoding="async"><img src="wall/counter.webp" alt="" decoding="async"><img src="wall/ip-silver-house.webp" alt="" decoding="async"><img src="wall/pureclean-carpet.webp" alt="" decoding="async"><img src="wall/counter.webp" alt="" decoding="async"><img src="wall/ip-silver-house.webp" alt="" decoding="async"><img src="wall/pureclean-carpet.webp" alt="" decoding="async"><img src="wall/counter.webp" alt="" decoding="async"><img src="wall/ip-silver-house.webp" alt="" decoding="async"><img src="wall/pureclean-carpet.webp" alt="" decoding="async"></div>
+  </div></div>
   <div class="wrap">
     <div class="hero__grid">
 
@@ -1473,29 +1498,6 @@ textarea.input-opt{ min-height:112px; }
              All cube ids/classes are unchanged on purpose: the existing
              driver script and the hero-shot image sync keep working as-is,
              and so does the reduced-motion swap to .hero__h1-static. -->
-        <p class="hero__rot">
-          <span class="rotchip">
-            <span class="rotchip__label">We make</span>
-            <span class="hcube-wrap" id="hcube-wrap">
-              <span class="hcube" id="hcube">
-              <span class="hcube__face hcube__face--front is-current" data-i="0">
-                Websites
-              </span>
-              <span class="hcube__face hcube__face--top" data-i="1">
-                Apps
-              </span>
-              <span class="hcube__face hcube__face--back" data-i="2">
-                SEO
-              </span>
-              <span class="hcube__face hcube__face--bottom" data-i="3">
-                AI-agents
-                </span>
-              </span>
-            </span>
-            <span class="hero__h1-static">Websites, apps, SEO and AI-agents.</span>
-          </span>
-        </p>
-
         <p class="hero__wedge">No offshore contractors. No account managers.
           <b>The person who takes your call is the person who builds it.</b></p>
 
@@ -1511,59 +1513,13 @@ textarea.input-opt{ min-height:112px; }
             Book a call
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
-          <span class="hero__actions-note">15&nbsp;min &middot; no pitch</span>
+          <a class="hero__brief" href="#contact" data-track="hero_brief_click">or send a brief</a>
         </div>
 
 
         <!-- Secondary path: the email brief. Same form and same Formspree
              delivery as before - only the labels changed, so the CTA no
              longer promises a booking it cannot give. -->
-        <p class="gate__lead">Prefer email? Send a brief instead:</p>
-        <div class="gate" id="gate" data-expanded="false" data-sent="false">
-          <form class="gate__form" id="gate-form" novalidate>
-            <div class="gate__row">
-              <div class="field">
-                <label for="gate-email">Your email</label>
-                <input class="input" type="email" id="gate-email" name="email" autocomplete="email" inputmode="email" placeholder="you@company.com" required aria-describedby="gate-email-err">
-                <p class="field__err" id="gate-email-err" role="alert"></p>
-              </div>
-              <button class="btn gate__start" type="submit" style="align-self:flex-end;">
-                <span class="gate__startlabel">Continue</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-              </button>
-            </div>
-
-            <div class="gate__more" id="gate-more">
-              <div class="field">
-                <label for="gate-name">Your name</label>
-                <input class="input" type="text" id="gate-name" name="name" autocomplete="name" required aria-describedby="gate-name-err">
-                <p class="field__err" id="gate-name-err" role="alert"></p>
-              </div>
-              <div class="field">
-                <label for="gate-brief">What are you building? <span class="opt">(optional)</span></label>
-                <!-- index54: id deliberately renamed gate-what -> gate-brief.
-                     js/main.js (shared, never edited) hard-requires
-                     $('#gate-what'); with the id gone its .filter(Boolean)
-                     drops this field and it becomes optional, with no change
-                     to the shared file. name="what" is untouched, so the
-                     Formspree payload is identical. -->
-                <textarea class="input" id="gate-brief" name="what" rows="3" placeholder="A sentence is plenty." aria-describedby="gate-brief-err"></textarea>
-                <p class="field__err" id="gate-brief-err" role="alert"></p>
-              </div>
-              <button class="btn" type="submit" style="justify-self:start;">Send</button>
-            </div>
-          </form>
-
-          <div class="gate__ok glass glass--sm" role="status">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#201e1d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:2px"><path d="M20 6 9 17l-5-5"/></svg>
-            <div>
-              <strong>Got it.</strong>
-              <span style="color:var(--ink-70)">We reply within one business day, from Toronto.</span>
-            </div>
-          </div>
-          <p class="hint">No newsletter. No sequence. One reply from a person.</p>
-        </div>
-
         <ul class="stats">
           <!-- index54: these were "100% / Fixed / One" - attributes we assert
                about ourselves. Swapped for things a visitor can count.
@@ -1575,37 +1531,7 @@ textarea.input-opt{ min-height:112px; }
       </div>
 
       <!-- Glass browser over a B&W render: glass has a real backing -->
-      <div class="hero__art">
-        <div class="artframe">
-          <!-- .orb canvas removed: it never had a JS driver in any
-               version of this file (checked back to index23) — an empty
-               canvas element, not a live rotating sphere. -->
-          <div class="artframe__glass glass browser hero-shot">
-            <div class="browser__bar">
-              <span class="browser__dots" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="browser__url" id="hero-shot-label">xpertkitchenappliances.com</span>
-            </div>
-            <div class="hero-shot__body">
-              <!-- All four are in the DOM and preloaded (no loading="lazy": these are
-                   above the fold, and swapping a single src mid-cycle showed an empty
-                   panel on the first pass through each word on a cold cache). Only the
-                   opacity changes per step, so nothing fetches mid-animation. -->
-              <img class="hero-shot__img is-on" data-i="0" src="hero-websites.webp" alt="Xpert Appliances website, a premium kitchen appliance showroom site built by Sulo Systems" aria-hidden="true" decoding="async">
-              <img class="hero-shot__img" data-i="1" src="hero-apps.webp" alt="Willow practice management app dashboard with schedule, clients, session notes and billing" aria-hidden="true" decoding="async">
-              <img class="hero-shot__img" data-i="2" src="hero-seo.webp" alt="Example search performance report showing organic traffic and keyword rankings before and after SEO" aria-hidden="true" decoding="async">
-              <img class="hero-shot__img" data-i="3" src="hero-ai-agents.webp" alt="Example AI agent: a customer chat booking a consultation beside an incoming call with a live transcript" aria-hidden="true" decoding="async">
-            </div>
-          </div>
-
-          <!-- The floating "Still reading / Past the fold. Past the price."
-               badge was removed here: it sat over the bottom-right of the
-               preview panel and covered real content in the screenshots
-               (the call controls in the AI-agents shot). Its CSS lives in
-               the shared stylesheet and is left untouched, so earlier
-               index* files still render it. -->
-        </div>
-      </div>
-
+      
     </div>
   </div>
 </section>
@@ -2648,5 +2574,6 @@ textarea.input-opt{ min-height:112px; }
 </script>
 
 <script src="https://tempo.sulosystems.com/embed.js" data-slug="sulo-systems" async></script>
+<script>(function(){var w=document.querySelector(".wall");if(w&&"IntersectionObserver" in window)new IntersectionObserver(function(e){w.classList.toggle("is-off",!e[0].isIntersecting)}).observe(w)})()</script>
 </body>
 </html>
