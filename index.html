@@ -913,13 +913,22 @@ body{
 }
 
 /* ---------- right side: same glass frame, now a live preview image ---------- */
-.artframe__glass.hero-shot{ bottom:13%; display:flex; flex-direction:column; }
-.hero-shot__body{ position:relative; flex:1; min-height:120px; }
-.hero-shot__body img{
-  position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block;
-  opacity:0; transition:opacity .34s ease;
+/* ---- hero picture window: one clean frame at the pictures' own 16:10 ---- */
+.hero__art .artframe{ aspect-ratio:auto; background:none; box-shadow:none; overflow:visible; border-radius:0; }
+.hero__art .artframe::after{ display:none; }
+.artframe__glass.hero-shot{
+  position:relative; inset:auto; display:block; background:#fff; border:0; border-radius:16px; overflow:hidden;
+  -webkit-backdrop-filter:none; backdrop-filter:none; will-change:transform;
+  box-shadow:0 0 0 1px rgba(32,30,29,.08), 0 30px 70px rgba(32,30,29,.20);
 }
+.hero-shot .browser__bar{ padding:12px 16px; border-bottom:1px solid rgba(32,30,29,.08); }
+.hero-shot .browser__url{ background:none; padding:0; text-align:center; margin-right:34px; font-size:12px; font-weight:500; }
+.hero-shot__body{ position:relative; aspect-ratio:16/10; overflow:hidden; background:#fff; }
+.hero-shot__body img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; opacity:0; }
 .hero-shot__body img.is-on{ opacity:1; }
+.pinch{ position:absolute; inset:0; width:100%; height:100%; overflow:visible; pointer-events:none; z-index:0; }
+.pinch path{ opacity:0; stroke:#201e1d; stroke-linecap:round; fill:none; }
+@media (min-width:1100px){ .hero__art{ margin-right:-28px; margin-left:-12px; } }
 
 /* ---------- Work section: faint collage of the four hover shots ----------
    Low opacity + a near-opaque scrim on top, specifically so the work
@@ -1574,17 +1583,17 @@ textarea.input-opt{ min-height:112px; }
           <div class="artframe__glass glass browser hero-shot">
             <div class="browser__bar">
               <span class="browser__dots" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="browser__url" id="hero-shot-label">Websites</span>
+              <span class="browser__url" id="hero-shot-label">xpertkitchenappliances.com</span>
             </div>
             <div class="hero-shot__body">
               <!-- All four are in the DOM and preloaded (no loading="lazy": these are
                    above the fold, and swapping a single src mid-cycle showed an empty
                    panel on the first pass through each word on a cold cache). Only the
                    opacity changes per step, so nothing fetches mid-animation. -->
-              <img class="hero-shot__img is-on" data-i="0" src="websites.hover.webp" alt="Xpert Appliances website, a premium kitchen appliance showroom site built by Sulo Systems" aria-hidden="true" decoding="async">
-              <img class="hero-shot__img" data-i="1" src="apps.hover.webp" alt="Willow practice management app dashboard with schedule, clients, session notes and billing" aria-hidden="true" decoding="async">
-              <img class="hero-shot__img" data-i="2" src="SEO.hover.webp" alt="Example search performance report showing organic traffic and keyword rankings before and after SEO" aria-hidden="true" decoding="async">
-              <img class="hero-shot__img" data-i="3" src="AI-agents.hover.webp" alt="Example AI agent: a customer chat booking a consultation beside an incoming call with a live transcript" aria-hidden="true" decoding="async">
+              <img class="hero-shot__img is-on" data-i="0" src="hero-websites.webp" alt="Xpert Appliances website, a premium kitchen appliance showroom site built by Sulo Systems" aria-hidden="true" decoding="async">
+              <img class="hero-shot__img" data-i="1" src="hero-apps.webp" alt="Willow practice management app dashboard with schedule, clients, session notes and billing" aria-hidden="true" decoding="async">
+              <img class="hero-shot__img" data-i="2" src="hero-seo.webp" alt="Example search performance report showing organic traffic and keyword rankings before and after SEO" aria-hidden="true" decoding="async">
+              <img class="hero-shot__img" data-i="3" src="hero-ai-agents.webp" alt="Example AI agent: a customer chat booking a consultation beside an incoming call with a live transcript" aria-hidden="true" decoding="async">
             </div>
           </div>
 
@@ -2303,7 +2312,8 @@ textarea.input-opt{ min-height:112px; }
 
   var WORDS = ["Websites", "Apps", "SEO", "AI-agents"];
   var N = WORDS.length;
-  var INTERVAL_MS = 2600;
+  var INTERVAL_MS = 6000;
+  var LABELS = ["xpertkitchenappliances.com", "willowtherapy.ca", "Example: search results report", "Example: AI chat and calls"];
 
   /* --halfh measured, not guessed — see the box-flip variants this
      was ported from for the full reasoning (half the box's real
@@ -2315,14 +2325,45 @@ textarea.input-opt{ min-height:112px; }
   window.addEventListener("resize", setHalfHeight, { passive: true });
   window.addEventListener("load", setHalfHeight, { passive: true });
 
+  /* Picture change: two corner arrows pinch the window to a thumbnail,
+     it flips along the diagonal between them, then opens again. */
+  var frame=document.querySelector(".artframe"), win=frame.querySelector(".hero-shot"), NS="http://www.w3.org/2000/svg";
+  var svg=document.createElementNS(NS,"svg"); svg.setAttribute("class","pinch"); svg.setAttribute("aria-hidden","true"); frame.appendChild(svg);
+  function add(tag,a){var e=document.createElementNS(NS,tag);for(var k in a)e.setAttribute(k,a[k]);svg.appendChild(e);return e}
+  /* arrows at the two opposite corners */
+  var bl=add("path",{d:"M-16 0H0V16","stroke-width":3,"stroke-linejoin":"round"});
+  var tr=add("path",{d:"M16 0H0V-16","stroke-width":3,"stroke-linejoin":"round"});
+  var T=2470, S=.3, IN=.38, MID=.49, OUT=.60, squeeze="cubic-bezier(.65,0,.35,1)", open="cubic-bezier(.65,0,.35,1)";
+  var pinch=function(swap){
+    if(!win.animate){swap();return}
+    var w=win.offsetWidth,h=win.offsetHeight,cx=w/2,cy=h/2,all=[];
+    function at(x,y,s){return "translate("+x+"px,"+y+"px) scale("+(s==null?1:s)+")"}
+    function pose(s,deg){return "perspective(1400px) scale3d("+s+","+s+","+s+") rotate3d("+w+","+(-h)+",0,"+deg+"deg)"}
+    all.push(win.animate([
+      {transform:pose(1,0),easing:squeeze,offset:0},
+      {transform:pose(S,0),easing:"cubic-bezier(.5,0,1,.6)",offset:IN},
+      {transform:pose(S,90),offset:MID},
+      {transform:pose(S,-90),easing:"cubic-bezier(0,.4,.5,1)",offset:MID},
+      {transform:pose(S,0),easing:open,offset:OUT},
+      {transform:pose(1,0),offset:1}],{duration:T}));
+    [[bl,-10,h+10],[tr,w+10,-10]].forEach(function(c){
+      var far=at(c[1],c[2]), mid=at(cx+(c[1]<0?-1:1)*(S*w/2+10),cy+(c[2]<0?-1:1)*(S*h/2+10));
+      all.push(c[0].animate([{transform:far,easing:squeeze,offset:0},{transform:mid,offset:IN},{transform:mid,easing:open,offset:OUT},{transform:far,offset:1}],{duration:T}));
+      all.push(c[0].animate([{opacity:0,offset:0},{opacity:1,offset:.1},{opacity:1,offset:.7},{opacity:0,offset:1}],{duration:T}));
+    });
+    setTimeout(swap,T*MID);
+  };
+
   var current = 0;
   function goTo(i){
     current = i;
     cube.style.transform = "rotateX(" + (-i * 90) + "deg)";
     faces.forEach(function(f){ f.classList.toggle("is-current", parseInt(f.dataset.i, 10) === i); });
 
-    shots.forEach(function(im){ im.classList.toggle("is-on", parseInt(im.dataset.i, 10) === i); });
-    if (shotLabel) shotLabel.textContent = WORDS[i];
+    pinch(function(){
+      shots.forEach(function(im){ im.classList.toggle("is-on", parseInt(im.dataset.i, 10) === i); });
+      if (shotLabel) shotLabel.textContent = LABELS[i];
+    });
   }
 
   var timer = null;
