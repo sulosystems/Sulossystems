@@ -29,8 +29,8 @@
    on the dashboard depends on reading them.
 
    WHAT IS NOT COLLECTED
-   Without "Accept all" only the day's view, page and referrer
-   totals are counted: nothing saved for analytics, no location.
+   Full detail is collected unless the visitor picks "Necessary
+   only"; then just the day's view, page and referrer totals.
    No IP address is stored. No cookies are set — the visitor id
    lives in localStorage, is a random string with nothing derived
    from the device, and is used only to tell a returning visitor
@@ -66,7 +66,7 @@ function showBanner() {
   bar.setAttribute("role", "region");
   bar.setAttribute("aria-label", "Analytics consent");
   bar.innerHTML =
-    '<div class="ck__in"><p>Allow analytics on your visits and approximate location?</p>' +
+    '<div class="ck__in"><p>We collect analytics on your visits and approximate location.</p>' +
     '<button type="button" data-c="all">Accept all</button>' +
     '<button type="button" data-c="nec">Necessary only</button></div>';
   bar.querySelectorAll("[data-c]").forEach(function (b) {
@@ -278,12 +278,14 @@ function showBanner() {
         var tz = "";
         try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
         var g = await geo();
+        /* "Necessary only" clicked while the lookup was running. */
+        if (choice() === "nec") { setChoice("nec"); withDetail = false; g = null; tz = ""; }
         countryKey = safeKey(g && g.countryCode ? g.countryCode : "unknown", "unknown");
         tzKey      = safeKey(tz || "unknown", "unknown");
-        if (isNewVisitorToday) roll.uniques = inc(1);
-        if (isNewVisitor)      roll.firstTimers = inc(1);
+        if (withDetail && isNewVisitorToday) roll.uniques = inc(1);
+        if (withDetail && isNewVisitor) roll.firstTimers = inc(1);
 
-        if (ANALYTICS.writeRawPageviews !== false) {
+        if (withDetail && ANALYTICS.writeRawPageviews !== false) {
           jobs.push(fsMod.addDoc(fsMod.collection(db, "pageviews"), {
             ts:          fsMod.serverTimestamp(),
             day:         dayKey,
@@ -317,7 +319,7 @@ function showBanner() {
       await Promise.allSettled(jobs);
     }
 
-    var accepted = choice() === "all";
+    var accepted = choice() !== "nec";
     var counted = send(true, accepted);
     window.addEventListener("sulo:consent", function (ev) {
       if (ev.detail !== "all" || accepted) return;
